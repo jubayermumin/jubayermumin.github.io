@@ -161,3 +161,12 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 @media (max-width: 360px) {
   .quarter-months { grid-template-columns: 1fr; gap: 0; }
 }
+/* Separate major research projects within the Projects section */
+.research-project-break {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+@media (max-width: 700px) {
+  .research-project-break {
+    margin-top: 3rem;
+  }
+}
