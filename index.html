@@ -1614,5 +1614,21 @@
         <div><a href="mailto:jubayer.mumin@ki.se">Email</a> · <a href="https://orcid.org/0000-0002-3729-8299">ORCID</a> · <a href="https://ki.se/en/people/jubayer-mumin">Karolinska Institutet</a></div>
       </div>
     </footer>
+    
+<!-- Open external links in a new browser tab -->
+<script>
+    document.querySelectorAll('a[href]').forEach(function (link) {
+        const url = new URL(link.href, window.location.href);
+
+        if (
+            (url.protocol === 'https:' || url.protocol === 'http:') &&
+            url.origin !== window.location.origin
+        ) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+        }
+    });
+</script>
+
   </body>
 </html>
