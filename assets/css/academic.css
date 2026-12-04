@@ -173,284 +173,23 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 
 /* =========================================================
    COMPACT EXPERIENCE
-   Employment: compact timeline
-   Education, leadership and training:
-   year on left + two-line content on right
+   Used for:
+   - Employment
+   - Education
+   - Academic service and leadership
+   - Training and fellowships
+
+   Layout:
+   YEAR        Title
+               Institution / details
    ========================================================= */
-
-
-/* ---------------------------------------------------------
-   EMPLOYMENT
-   --------------------------------------------------------- */
-
-.employment-timeline--compact {
-  position: relative;
-  display: grid;
-  gap: 0;
-  padding: 4px 0;
-}
-
-/* Vertical timeline */
-.employment-timeline--compact::before {
-  left: 112px;
-  top: 10px;
-  bottom: 10px;
-  transform: none;
-}
-
-/* One employment per row */
-.employment-timeline--compact .employment-entry,
-.employment-timeline--compact .employment-entry:nth-child(even) {
-  width: 100%;
-  justify-self: stretch;
-
-  display: grid;
-  grid-template-columns:
-    100px
-    minmax(260px, 0.95fr)
-    minmax(320px, 1.2fr)
-    46px;
-
-  column-gap: 24px;
-  align-items: start;
-
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.employment-timeline--compact .employment-entry:last-child {
-  border-bottom: 0;
-}
-
-/* Remove connectors from old alternating timeline */
-.employment-timeline--compact .employment-entry::before,
-.employment-timeline--compact .employment-entry:nth-child(even)::before {
-  display: none;
-}
-
-/* Timeline dots */
-.employment-timeline--compact .employment-entry::after,
-.employment-timeline--compact .employment-entry:nth-child(even)::after {
-  left: 105px;
-  right: auto;
-  top: 22px;
-  transform: none;
-}
-
-.employment-timeline--compact .employment-entry:first-child::after {
-  background: var(--teal);
-}
-
-/* Date */
-.employment-timeline--compact .date {
-  grid-column: 1;
-
-  margin: 0;
-  padding-top: 2px;
-
-  text-align: right;
-
-  font-size: 0.8rem;
-  line-height: 1.35;
-  font-weight: 700;
-
-  color: var(--teal);
-}
-
-/* Position */
-.employment-timeline--compact h3 {
-  grid-column: 2;
-
-  margin: 0;
-  padding-top: 2px;
-
-  font-size: 1rem;
-  line-height: 1.35;
-
-  align-self: start;
-}
-
-/* Institution */
-.employment-timeline--compact .institution {
-  grid-column: 3;
-
-  margin: 0;
-  padding-top: 2px;
-
-  font-size: 0.88rem;
-  line-height: 1.4;
-
-  color: var(--muted);
-
-  align-self: start;
-}
-
-/* Logo on the far right */
-.employment-timeline--compact .employment-logo {
-  grid-column: 4;
-
-  float: none;
-
-  width: 46px;
-  height: 46px;
-
-  margin: 0;
-  padding: 4px;
-
-  justify-self: end;
-  align-self: start;
-
-  object-fit: contain;
-  object-position: center;
-
-  background: #fff;
-  border: 1px solid #e4e9ec;
-  border-radius: 6px;
-}
-
-
-/* ---------------------------------------------------------
-   TABLET
-   --------------------------------------------------------- */
-
-@media (max-width: 980px) {
-
-  .employment-timeline--compact::before {
-    left: 102px;
-  }
-
-  .employment-timeline--compact .employment-entry,
-  .employment-timeline--compact .employment-entry:nth-child(even) {
-    grid-template-columns:
-      90px
-      minmax(0, 1fr)
-      44px;
-
-    column-gap: 20px;
-    row-gap: 4px;
-    align-items: start;
-  }
-
-  .employment-timeline--compact .employment-entry::after,
-  .employment-timeline--compact .employment-entry:nth-child(even)::after {
-    left: 95px;
-    top: 22px;
-  }
-
-  .employment-timeline--compact .date {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    text-align: right;
-  }
-
-  .employment-timeline--compact h3 {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .employment-timeline--compact .institution {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .employment-timeline--compact .employment-logo {
-    grid-column: 3;
-    grid-row: 1 / 3;
-
-    width: 44px;
-    height: 44px;
-
-    justify-self: end;
-    align-self: start;
-  }
-}
-
-
-/* ---------------------------------------------------------
-   MOBILE
-   --------------------------------------------------------- */
-
-@media (max-width: 760px) {
-
-  .employment-timeline--compact {
-    padding-left: 26px;
-  }
-
-  .employment-timeline--compact::before {
-    left: 7px;
-  }
-
-  .employment-timeline--compact .employment-entry,
-  .employment-timeline--compact .employment-entry:nth-child(even) {
-    grid-template-columns:
-      minmax(0, 1fr)
-      42px;
-
-    column-gap: 12px;
-    row-gap: 3px;
-
-    padding: 12px 0;
-    align-items: start;
-  }
-
-  .employment-timeline--compact .employment-entry::after,
-  .employment-timeline--compact .employment-entry:nth-child(even)::after {
-    left: -26px;
-    top: 20px;
-    transform: none;
-  }
-
-  .employment-timeline--compact .date {
-    grid-column: 1;
-    grid-row: 1;
-
-    text-align: left;
-    font-size: 0.75rem;
-    padding-top: 0;
-  }
-
-  .employment-timeline--compact h3 {
-    grid-column: 1;
-    grid-row: 2;
-
-    font-size: 0.98rem;
-    padding-top: 0;
-  }
-
-  .employment-timeline--compact .institution {
-    grid-column: 1;
-    grid-row: 3;
-
-    font-size: 0.84rem;
-    padding-top: 0;
-  }
-
-  .employment-timeline--compact .employment-logo {
-    grid-column: 2;
-    grid-row: 1 / 4;
-
-    width: 42px;
-    height: 42px;
-
-    justify-self: end;
-    align-self: start;
-  }
-}
-
-
-/* ---------------------------------------------------------
-   EDUCATION + LEADERSHIP + TRAINING
-
-   Desktop layout:
-
-   2023–2025    Degree / role / training
-                Institution / details
-   --------------------------------------------------------- */
 
 .experience-compact-list {
   border-top: 1px solid var(--line);
 }
 
+
+/* One entry */
 .experience-compact-item {
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
@@ -467,7 +206,7 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 }
 
 
-/* Left column: year */
+/* Left column: year / date */
 .experience-year {
   margin: 0;
   padding-top: 1px;
@@ -486,7 +225,7 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 }
 
 
-/* First line */
+/* First line: position, degree, role or training title */
 .experience-compact-content h3 {
   margin: 0;
 
@@ -499,7 +238,7 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 }
 
 
-/* Second line */
+/* Second line: institution, location or details */
 .experience-compact-content p {
   margin: 2px 0 0;
 
@@ -510,7 +249,11 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 }
 
 
-  /* Education, leadership and training */
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
 
   .experience-compact-item {
     grid-template-columns: 85px minmax(0, 1fr);
@@ -550,12 +293,6 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
 
 @media print {
 
-  .employment-timeline--compact::before,
-  .employment-timeline--compact .employment-entry::after {
-    display: none;
-  }
-
-  .employment-timeline--compact .employment-entry,
   .experience-compact-item {
     break-inside: avoid;
   }
