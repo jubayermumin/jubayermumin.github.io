@@ -481,41 +481,47 @@ textarea {
 }
 
 /* =========================================================
-   Subtle epidemiological illustration
+   Causal inference DAG watermark
+   Homepage introduction
    ========================================================= */
 
-.portrait {
+#home .hero-copy {
     position: relative;
     isolation: isolate;
 }
 
-/* Causal inference DAG */
+/* Subtle background watermark */
 
-.portrait::before {
+#home .hero-copy::before {
     content: "";
     position: absolute;
 
-    width: 150px;
-    height: 130px;
+    width: 450px;
+    height: 390px;
 
-    top: -120px;
-    left: -45px;
+    top: 40%;
+    left: 56%;
+
+    transform: translate(-50%, -50%);
 
     background-image:
         url("../images/dag-motif.svg");
 
     background-repeat: no-repeat;
+    background-position: center;
     background-size: contain;
 
-    opacity: 0.40;
+    opacity: 0.07;
+
     pointer-events: none;
+    user-select: none;
     z-index: -1;
 }
 
-/* Improve visibility in dark mode */
+/* Manual dark mode */
 
-:root[data-theme="dark"] .portrait::before {
-    opacity: 0.60;
+:root[data-theme="dark"] #home .hero-copy::before {
+    opacity: 0.12;
     filter: brightness(1.8);
 }
 
@@ -523,35 +529,28 @@ textarea {
 
 @media (prefers-color-scheme: dark) {
 
-    :root:not([data-theme]) .portrait::before {
-        opacity: 0.60;
+    :root:not([data-theme]) #home .hero-copy::before {
+        opacity: 0.12;
         filter: brightness(1.8);
     }
 
 }
 
-/* Keep the photograph in the foreground */
+/* Hide watermark on smaller screens */
 
-.portrait-frame {
-    position: relative;
-    z-index: 1;
-}
+@media (max-width: 760px) {
 
-/* Hide illustration on smaller screens */
-
-@media (max-width: 1120px) {
-
-    .portrait::before {
+    #home .hero-copy::before {
         display: none;
     }
 
 }
 
-/* Hide illustration when printing */
+/* Hide watermark when printing */
 
 @media print {
 
-    .portrait::before {
+    #home .hero-copy::before {
         display: none;
     }
 
