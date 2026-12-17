@@ -362,3 +362,105 @@ select,
 textarea {
     font-family: var(--sans);
 }
+
+/* Signature line beneath the homepage title */
+
+.hero-copy h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin-top: 20px;
+    background-color: var(--gold);
+    border-radius: 2px;
+}
+
+@media (max-width: 760px) {
+    .hero-copy h1::after {
+        width: 55px;
+        margin-top: 16px;
+    }
+}
+
+/* Personal monogram */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 390px) {
+    .brand-logo {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Subtle epidemiological illustration */
+
+.portrait {
+    position: relative;
+    isolation: isolate;
+}
+
+.portrait::before {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 130px;
+
+    top: -38px;
+    left: -60px;
+
+    background-image:
+        url("../images/dag-motif.svg");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1120px) {
+    .portrait::before {
+        display: none;
+    }
+}
+
+@media print {
+    .portrait::before {
+        display: none;
+    }
+}
