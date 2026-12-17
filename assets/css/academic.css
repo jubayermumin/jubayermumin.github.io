@@ -464,3 +464,14 @@ textarea {
         display: none;
     }
 }
+/* Research interest numbering */
+
+#home .grid.cols-3 .card > .eyebrow {
+    color: var(--gold-text);
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
