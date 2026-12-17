@@ -297,3 +297,68 @@ html{scroll-padding-top:calc(var(--header-height) + var(--subnav-height) + 18px)
     break-inside: avoid;
   }
 }
+
+/* ==========================================
+   Version 5.0 — Personal academic identity
+   ========================================== */
+
+:root {
+    --gold: #B08D57;
+    --gold-text: #80602E;
+    --gold-soft: #F7F2E9;
+
+    --serif: "Source Serif 4", Georgia,
+             "Times New Roman", serif;
+
+    --sans: "Source Sans 3", system-ui,
+            -apple-system, sans-serif;
+}
+
+/* Manual dark mode */
+
+:root[data-theme="dark"] {
+    --gold: #D4B47E;
+    --gold-text: #E1C28E;
+    --gold-soft: #302C25;
+}
+
+/* Automatic dark mode */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --gold: #D4B47E;
+        --gold-text: #E1C28E;
+        --gold-soft: #302C25;
+    }
+}
+
+/* Typography */
+
+body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+}
+
+.brand {
+    font-family: var(--serif);
+    font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--sans);
+}
