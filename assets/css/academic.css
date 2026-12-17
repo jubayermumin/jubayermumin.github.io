@@ -382,14 +382,19 @@ textarea {
     }
 }
 
-/* Personal monogram */
+/* =========================================================
+   Personal JM monogram and header identity
+   ========================================================= */
 
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     text-decoration: none;
+    color: var(--navy);
 }
+
+/* Personal monogram */
 
 .brand-logo {
     display: block;
@@ -398,26 +403,69 @@ textarea {
     flex-shrink: 0;
 }
 
-.brand-text {
+/* Full name */
+
+.brand .brand-text {
+    display: block;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
     line-height: 1.2;
+    letter-spacing: normal;
+    color: var(--navy);
 }
 
+/* Professional subtitle */
+
+.brand .brand-subtitle {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.045em;
+    color: var(--muted);
+}
+
+/* Mobile and tablet screens */
+
 @media (max-width: 760px) {
+
+    .brand {
+        gap: 8px;
+    }
+
     .brand-logo {
         width: 36px;
         height: 36px;
     }
 
-    .brand {
-        gap: 8px;
+    .brand .brand-text {
+        font-size: 1.25rem;
     }
+
 }
 
+/* Small mobile screens */
+
 @media (max-width: 390px) {
+
     .brand-logo {
         width: 30px;
         height: 30px;
     }
+
+    .brand .brand-text {
+        display: block;
+        font-size: 1.1rem;
+    }
+
+    .brand .brand-subtitle {
+        display: none;
+    }
+
 }
 
 /* Subtle epidemiological illustration */
