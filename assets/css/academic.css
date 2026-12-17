@@ -490,7 +490,7 @@ textarea {
     isolation: isolate;
 }
 
-/* Subtle background watermark */
+/* Light mode watermark */
 
 #home .hero-copy::before {
     content: "";
@@ -511,32 +511,54 @@ textarea {
     background-position: center;
     background-size: contain;
 
-    opacity: 0.07;
+    opacity: 0.16;
 
     pointer-events: none;
     user-select: none;
     z-index: -1;
 }
 
-/* Manual dark mode */
+/* =========================================================
+   Manual dark mode
+   ========================================================= */
+
+/* Watermark visibility */
 
 :root[data-theme="dark"] #home .hero-copy::before {
-    opacity: 0.12;
+    opacity: 0.16;
     filter: brightness(1.8);
 }
 
-/* Automatic system dark mode */
+/* Pure white introductory text */
+
+:root[data-theme="dark"] #home .hero-copy h1,
+:root[data-theme="dark"] #home .hero-copy .degree,
+:root[data-theme="dark"] #home .hero-copy .lede {
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   Automatic system dark mode
+   ========================================================= */
 
 @media (prefers-color-scheme: dark) {
 
-    :root:not([data-theme]) #home .hero-copy::before {
-        opacity: 0.12;
+    :root:not([data-theme="light"]) #home .hero-copy::before {
+        opacity: 0.16;
         filter: brightness(1.8);
+    }
+
+    :root:not([data-theme="light"]) #home .hero-copy h1,
+    :root:not([data-theme="light"]) #home .hero-copy .degree,
+    :root:not([data-theme="light"]) #home .hero-copy .lede {
+        color: #FFFFFF;
     }
 
 }
 
-/* Hide watermark on smaller screens */
+/* =========================================================
+   Responsive behaviour
+   ========================================================= */
 
 @media (max-width: 760px) {
 
