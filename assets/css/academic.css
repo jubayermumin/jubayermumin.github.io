@@ -468,50 +468,6 @@ textarea {
 
 }
 
-/* Subtle epidemiological illustration */
-
-.portrait {
-    position: relative;
-    isolation: isolate;
-}
-
-.portrait::before {
-    content: "";
-    position: absolute;
-
-    width: 150px;
-    height: 130px;
-
-    top: -38px;
-    left: -60px;
-
-    background-image:
-        url("../images/dag-motif.svg");
-
-    background-repeat: no-repeat;
-    background-size: contain;
-
-    opacity: 0.18;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.portrait-frame {
-    position: relative;
-    z-index: 1;
-}
-
-@media (max-width: 1120px) {
-    .portrait::before {
-        display: none;
-    }
-}
-
-@media print {
-    .portrait::before {
-        display: none;
-    }
-}
 /* Research interest numbering */
 
 #home .grid.cols-3 .card > .eyebrow {
@@ -524,12 +480,16 @@ textarea {
     margin-bottom: 12px;
 }
 
-/* Subtle epidemiological illustration */
+/* =========================================================
+   Subtle epidemiological illustration
+   ========================================================= */
 
 .portrait {
     position: relative;
     isolation: isolate;
 }
+
+/* Causal inference DAG */
 
 .portrait::before {
     content: "";
@@ -538,8 +498,8 @@ textarea {
     width: 150px;
     height: 130px;
 
-    top: -38px;
-    left: -60px;
+    top: -120px;
+    left: -45px;
 
     background-image:
         url("../images/dag-motif.svg");
@@ -547,24 +507,52 @@ textarea {
     background-repeat: no-repeat;
     background-size: contain;
 
-    opacity: 0.18;
+    opacity: 0.40;
     pointer-events: none;
     z-index: -1;
 }
+
+/* Improve visibility in dark mode */
+
+:root[data-theme="dark"] .portrait::before {
+    opacity: 0.60;
+    filter: brightness(1.8);
+}
+
+/* Automatic system dark mode */
+
+@media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme]) .portrait::before {
+        opacity: 0.60;
+        filter: brightness(1.8);
+    }
+
+}
+
+/* Keep the photograph in the foreground */
 
 .portrait-frame {
     position: relative;
     z-index: 1;
 }
 
+/* Hide illustration on smaller screens */
+
 @media (max-width: 1120px) {
+
     .portrait::before {
         display: none;
     }
+
 }
 
+/* Hide illustration when printing */
+
 @media print {
+
     .portrait::before {
         display: none;
     }
+
 }
