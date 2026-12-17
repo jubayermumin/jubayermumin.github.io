@@ -523,3 +523,48 @@ textarea {
     line-height: 1.2;
     margin-bottom: 12px;
 }
+
+/* Subtle epidemiological illustration */
+
+.portrait {
+    position: relative;
+    isolation: isolate;
+}
+
+.portrait::before {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 130px;
+
+    top: -38px;
+    left: -60px;
+
+    background-image:
+        url("../images/dag-motif.svg");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1120px) {
+    .portrait::before {
+        display: none;
+    }
+}
+
+@media print {
+    .portrait::before {
+        display: none;
+    }
+}
