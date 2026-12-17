@@ -1199,29 +1199,53 @@ img {
     letter-spacing: .03em;
 }
 
-/* Dark theme */
-:root[data-theme=dark] {
+/* =========================================================
+   Dark theme — global colour system
+   ========================================================= */
+
+/* Manually selected dark mode */
+
+:root[data-theme="dark"] {
     color-scheme: dark;
-    --ink: #dce7eb;
-    --navy: #e1edf0;
-    --teal: #8bc9c9;
-    --muted: #aec1c9;
-    --paper: #14232b;
-    --surface: #1d323c;
-    --line: #3a525c;
+
+    /* Typography */
+    --ink: #FFFFFF;
+    --navy: #FFFFFF;
+    --muted: #FFFFFF;
+
+    /* Links and accents */
+    --teal: #8BC9C9;
+
+    /* Backgrounds */
+    --paper: #14232B;
+    --surface: #1D323C;
+
+    /* Borders and shadows */
+    --line: #3A525C;
     --shadow: none;
 }
 
+/* Automatic system dark mode */
+
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme=light]) {
+
+    :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --ink: #dce7eb;
-        --navy: #e1edf0;
-        --teal: #8bc9c9;
-        --muted: #aec1c9;
-        --paper: #14232b;
-        --surface: #1d323c;
-        --line: #3a525c;
+
+        /* Typography */
+        --ink: #FFFFFF;
+        --navy: #FFFFFF;
+        --muted: #FFFFFF;
+
+        /* Links and accents */
+        --teal: #8BC9C9;
+
+        /* Backgrounds */
+        --paper: #14232B;
+        --surface: #1D323C;
+
+        /* Borders and shadows */
+        --line: #3A525C;
         --shadow: none;
     }
 
@@ -2089,14 +2113,6 @@ textarea {
     filter: brightness(1.8);
 }
 
-/* Pure white introductory text */
-
-:root[data-theme="dark"] #home .hero-copy h1,
-:root[data-theme="dark"] #home .hero-copy .degree,
-:root[data-theme="dark"] #home .hero-copy .lede {
-    color: #FFFFFF;
-}
-
 /* =========================================================
    Automatic system dark mode
    ========================================================= */
@@ -2107,13 +2123,6 @@ textarea {
         opacity: 0.16;
         filter: brightness(1.8);
     }
-
-    :root:not([data-theme="light"]) #home .hero-copy h1,
-    :root:not([data-theme="light"]) #home .hero-copy .degree,
-    :root:not([data-theme="light"]) #home .hero-copy .lede {
-        color: #FFFFFF;
-    }
-
 }
 
 /* =========================================================
