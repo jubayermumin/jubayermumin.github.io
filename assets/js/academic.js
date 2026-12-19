@@ -100,7 +100,9 @@
       if(a.hash==='#'+page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     if(target?.hidden&&target.matches('#publication-list .publication'))main.resetPublicationFilters?.();
-    document.title=page.id==='home'?'Jubayer Mumin | Physician & Epidemiology Researcher':`${page.getAttribute('aria-label')} | Jubayer Mumin`;
+    document.title = page.id === 'home'
+      ? 'Jubayer Mumin | Epidemiologist'
+      : `${page.getAttribute('aria-label')} | Jubayer Mumin`;
     updateOffsets();
     if(focus){
       const el=(target&&target!==page?target:null)||page.querySelector('h1')||page;
