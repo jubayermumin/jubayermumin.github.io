@@ -1,3 +1,37 @@
+# Jubayer Mumin | Academic Portfolio
+# https://jubayermumin.com/
+
+# Allow general search engine indexing
 User-agent: *
 Allow: /
+
+# Allow ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# Allow Claude Search
+User-agent: Claude-SearchBot
+Allow: /
+
+# Allow Perplexity Search
+User-agent: PerplexityBot
+Allow: /
+
+# Block OpenAI model training
+User-agent: GPTBot
+Disallow: /
+
+# Block Anthropic model training
+User-agent: ClaudeBot
+Disallow: /
+
+# Block Google extended AI usage
+User-agent: Google-Extended
+Disallow: /
+
+# Block Common Crawl data collection
+User-agent: CCBot
+Disallow: /
+
+# XML Sitemap
 Sitemap: https://jubayermumin.com/sitemap.xml
