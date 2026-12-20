@@ -253,6 +253,13 @@ img {
     line-height: 1.75;
 }
 
+/* Full-width mentorship and contact introductions */
+
+#research-opportunities .lede,
+#contact .page-heading .lede {
+    max-width: none;
+}
+
 /* Actions and profile links */
 .actions,
 .links {
@@ -2232,10 +2239,8 @@ textarea {
 }
 
 .research-faq details p {
-    max-width: 76ch;
-
     margin: 0;
-    padding: 0 2rem 1.25rem 0;
+    padding: 0 0 1.25rem 0;
 
     color: var(--ink);
     line-height: 1.75;
