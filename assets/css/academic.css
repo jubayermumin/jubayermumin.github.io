@@ -2245,7 +2245,6 @@ textarea {
 
 #research-mentorship .card ul,
 #research-collaboration .card ul,
-#research-consultation .card ul,
 #research-network .card ul {
     padding-left: 1.25rem;
     line-height: 1.75;
@@ -2253,7 +2252,6 @@ textarea {
 
 #research-mentorship .card li,
 #research-collaboration .card li,
-#research-consultation .card li,
 #research-network .card li {
     margin-bottom: 0.4rem;
 }
