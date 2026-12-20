@@ -2173,3 +2173,102 @@ textarea {
     }
 
 }
+
+/* ==========================================
+   Research mentorship and FAQ
+   ========================================== */
+
+.research-faq {
+    border-top: 1px solid var(--line);
+}
+
+.research-faq details {
+    border-bottom: 1px solid var(--line);
+}
+
+.research-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    padding: 1.15rem 0;
+
+    color: var(--navy);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.research-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.research-faq summary::after {
+    content: "+";
+
+    flex-shrink: 0;
+
+    color: var(--teal);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.research-faq details[open] summary::after {
+    content: "−";
+}
+
+.research-faq summary:hover {
+    color: var(--teal);
+}
+
+.research-faq summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+}
+
+.research-faq details p {
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 0 2rem 1.25rem 0;
+
+    color: var(--ink);
+    line-height: 1.75;
+}
+
+/* Research guidance lists */
+
+#research-mentorship .card ul,
+#research-collaboration .card ul,
+#research-consultation .card ul,
+#research-network .card ul {
+    padding-left: 1.25rem;
+    line-height: 1.75;
+}
+
+#research-mentorship .card li,
+#research-collaboration .card li,
+#research-consultation .card li,
+#research-network .card li {
+    margin-bottom: 0.4rem;
+}
+
+/* Mobile devices */
+
+@media (max-width: 640px) {
+
+    .research-faq summary {
+        font-size: 1rem;
+        gap: 1rem;
+    }
+
+    .research-faq details p {
+        padding-right: 0;
+    }
+
+}
