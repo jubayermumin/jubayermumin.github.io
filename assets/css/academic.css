@@ -2271,3 +2271,112 @@ textarea {
     }
 
 }
+
+/* ==========================================================
+   ACADEMIC COLOUR PALETTE
+   Oxford navy, academic blue and muted bronze
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. Light mode
+   ---------------------------------------------------------- */
+
+:root {
+    color-scheme: light;
+
+    /* Typography */
+    --ink: #343A40;
+    --navy: #182B42;
+    --muted: #52606D;
+
+    /* Hyperlinks and interactive elements */
+    --teal: #24558A;
+
+    /* Backgrounds */
+    --paper: #FAFAF8;
+    --surface: #F1F3F5;
+
+    /* Borders and shadows */
+    --line: #DDE1E5;
+    --shadow: 0 8px 24px rgba(24, 43, 66, 0.045);
+
+    /* Bronze accents */
+    --gold: #99743D;
+    --gold-text: #795824;
+    --gold-soft: #F6F2EA;
+}
+
+
+/* ----------------------------------------------------------
+   2. Manually selected dark mode
+   ---------------------------------------------------------- */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Typography */
+    --ink: #F1F0EC;
+    --navy: #F5F4F0;
+    --muted: #BEC6D0;
+
+    /* Hyperlinks and interactive elements */
+    --teal: #9DBDE0;
+
+    /* Backgrounds */
+    --paper: #181D24;
+    --surface: #222933;
+
+    /* Borders and shadows */
+    --line: #39434F;
+    --shadow: none;
+
+    /* Bronze accents */
+    --gold: #C4A16A;
+    --gold-text: #D9BC8C;
+    --gold-soft: #302C25;
+}
+
+
+/* ----------------------------------------------------------
+   3. Automatic system dark mode
+   ---------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        /* Typography */
+        --ink: #F1F0EC;
+        --navy: #F5F4F0;
+        --muted: #BEC6D0;
+
+        /* Hyperlinks and interactive elements */
+        --teal: #9DBDE0;
+
+        /* Backgrounds */
+        --paper: #181D24;
+        --surface: #222933;
+
+        /* Borders and shadows */
+        --line: #39434F;
+        --shadow: none;
+
+        /* Bronze accents */
+        --gold: #C4A16A;
+        --gold-text: #D9BC8C;
+        --gold-soft: #302C25;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   4. Research interest cards
+   More restrained academic appearance
+   ---------------------------------------------------------- */
+
+#home .grid.cols-3 > .card {
+    border-radius: 5px;
+    box-shadow: none;
+}
