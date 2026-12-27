@@ -2,14 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <script>
-      try {
-        const t = localStorage.getItem("jm-theme");
-        if (t === "dark" || t === "light") {
-          document.documentElement.dataset.theme = t;
+      <script>
+        /* Default to light mode and remember visitor preferences. */
+      
+        document.documentElement.dataset.theme = "light";
+      
+        try {
+          const savedTheme = localStorage.getItem("jm-theme");
+      
+          if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.dataset.theme = savedTheme;
+          }
+        } catch (e) {
+          /* Retain light mode if local storage is unavailable. */
         }
-      } catch (e) {}
-    </script>
+      </script>
     <meta content="width=device-width, initial-scale=1" name="viewport">
 
     <!-- Primary SEO metadata -->
@@ -228,7 +235,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;500;600;700&amp;display=swap"
           rel="stylesheet">
     
-    <link href="assets/css/academic.css?v=5.0" rel="stylesheet">
+    <link href="assets/css/academic.css?v=5.1" rel="stylesheet">
     <script defer src="assets/js/academic.js"></script>
   </head>
   <body>
