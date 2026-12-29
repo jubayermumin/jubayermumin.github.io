@@ -527,6 +527,28 @@ img {
     padding-top: 7px;
 }
 
+/* Email correspondence card */
+
+.email-card {
+    gap: 0;
+}
+
+.email-card .eyebrow {
+    margin-bottom: 10px;
+}
+
+.email-card h3 {
+    margin-bottom: 5px;
+}
+
+.email-card p + p {
+    margin-top: 3px;
+}
+
+.email-card p + h3 {
+    margin-top: 22px;
+}
+
 .text-link {
     display: inline-block;
     font-size: .9rem;
